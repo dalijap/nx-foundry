@@ -1775,7 +1775,7 @@ var
 begin
   NxExpect.DoExpect;
 
-  Passed := fValue.InheritsFrom(aClass);
+  Passed := Assigned(fValue) and fValue.InheritsFrom(aClass);
   if fNot then
     Passed := not Passed;
   if not Passed then
@@ -1789,7 +1789,7 @@ var
 begin
   NxExpect.DoExpect;
 
-  Passed := fValue.InheritsFrom(aClass);
+  Passed := Assigned(fValue) and (fValue.ClassType = aClass);
   if fNot then
     Passed := not Passed;
   if not Passed then
