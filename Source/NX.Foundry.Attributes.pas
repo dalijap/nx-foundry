@@ -81,7 +81,7 @@ type
 
   TestCaseAttribute = class(TBaseTestCaseAttribute)
   public
-    constructor Create(aNamed: TNxNamedTest; aParsed: TNxParsedTest; const aName, aValues: string; aDelimiter: Char = ','); overload;
+    constructor Create(aNamed: TNxNamedTest; const aName: string; aParsed: TNxParsedTest; const aValues: string; aDelimiter: Char = ','); overload;
     constructor Create(aParsed: TNxParsedTest; const aValues: string; aDelimiter: Char = ','); overload;
 
     // string
@@ -237,7 +237,7 @@ end;
 
 // ***** TestCaseAttribute *****
 
-constructor TestCaseAttribute.Create(aNamed: TNxNamedTest; aParsed: TNxParsedTest; const aName, aValues: string; aDelimiter: Char);
+constructor TestCaseAttribute.Create(aNamed: TNxNamedTest; const aName: string; aParsed: TNxParsedTest; const aValues: string; aDelimiter: Char);
 var
   lValues: TArray<TValue>;
   lStrings: TStringList;
@@ -258,7 +258,7 @@ end;
 
 constructor TestCaseAttribute.Create(aParsed: TNxParsedTest; const aValues: string; aDelimiter: Char);
 begin
-  Create(Named, aParsed, '', aValues, aDelimiter);
+  Create(Named, '', aParsed, aValues, aDelimiter);
 end;
 
 {$REGION '***** string *****'}

@@ -29,9 +29,9 @@ type
     class function AddData(aIndex: Integer): TArray<TValue>; static;
     [Test]
     procedure TestNoParams;
-    [TestCase(Named, 'Sum 5', 5, 2, 3)]
     [TestCase(5, 2, 3)]
-    [TestCase(Named, Parsed, 'Sum 5 Parsed', '5, 2, 3')]
+    [TestCase(Named, 'Sum 5', 5, 2, 3)]
+    [TestCase(Named, 'Sum 5 Parsed', Parsed, '5, 2, 3')]
     procedure TestSum(Expected, a, b: Integer);
     [TestCaseProvider(Provider, 'AddData')]
     procedure TestProviderAdd(Expected, a, b: Integer);
