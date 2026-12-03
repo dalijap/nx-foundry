@@ -182,12 +182,14 @@ type
     function GetInfo: INxTestInfo;
     function GetOutcome: TNxTestOutcome;
     function GetDuration: Int64;
+    function GetDurationMs: Int64;
     function GetExceptionMsg: string;
     function GetStackTrace: string;
     property Info: INxTestInfo read GetInfo;
     property Outcome: TNxTestOutcome read GetOutcome;
     // duration in nanoseconds
     property Duration: Int64 read GetDuration;
+    property DurationMs: Int64 read GetDurationMs;
     property ExceptionMsg: string read GetExceptionMsg;
     property StackTrace: string read GetStackTrace;
   end;
@@ -364,6 +366,7 @@ type
     function GetInfo: INxTestInfo;
     function GetOutcome: TNxTestOutcome; virtual;
     function GetDuration: Int64;
+    function GetDurationMs: Int64;
     function GetExceptionMsg: string;
     function GetStackTrace: string;
   public
@@ -371,6 +374,7 @@ type
     property Info: INxTestInfo read GetInfo;
     property Outcome: TNxTestOutcome read GetOutcome;
     property Duration: Int64 read GetDuration;
+    property DurationMs: Int64 read GetDurationMs;
     property ExceptionMsg: string read GetExceptionMsg;
     property StackTrace: string read GetStackTrace;
   end;
@@ -842,6 +846,11 @@ end;
 function TNxTestResult.GetDuration: Int64;
 begin
   Result := fDuration;
+end;
+
+function TNxTestResult.GetDurationMs: Int64;
+begin
+  Result := fDuration div 1000000;
 end;
 
 function TNxTestResult.GetOutcome: TNxTestOutcome;

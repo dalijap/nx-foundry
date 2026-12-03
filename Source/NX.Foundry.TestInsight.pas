@@ -148,7 +148,7 @@ begin
 
   lTestResult := TTestInsightResult.Create(lResultType, aTest.TestName, aTest.TestClassName);
   lTestResult.ExceptionMessage := aResult.ExceptionMsg;
-  lTestResult.Duration := aResult.Duration;
+  lTestResult.Duration := aResult.DurationMs;
   lTestResult.ClassName := aTest.TestClassName;
   lTestResult.UnitName := aTest.TestUnitName;
   lTestResult.MethodName := aTest.TestMethodName;
